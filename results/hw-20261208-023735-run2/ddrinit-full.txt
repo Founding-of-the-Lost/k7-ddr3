@@ -1,0 +1,83 @@
+ident: "K7 Base C LiteDRAM memtest"
+scratch: 12345678 a5a55a5a OK
+sys_clk 80.0 MHz, tCK taps (half_sys8x*4): 40
+Switching SDRAM to software control.
+init sequence done (0.1 s)
+Write leveling:
+  tCK equivalent taps: 40
+  Cmd/Clk scan (0-20)
+  |11111111111111111111| best: 0
+  Setting Cmd/Clk delay to 0 taps.
+  Data scan:
+  m0: |0000000000111111111111| delay: 00
+  m1: |0000000000111111111111| delay: 00
+  m2: |0000000000000111111111| delay: 00
+  m3: |0000000000011111111111| delay: 00
+Write latency calibration:
+m0:0 m1:0 m2:0 m3:0 
+Write DQ-DQS training:
+m0: |111111111000000000000000000000000| delays: 03+-03
+m1: |111111111000000000000000000000000| delays: 03+-03
+m2: |111111111000000000000000000000000| delays: 03+-03
+m3: |111111111000000000000000000000000| delays: 03+-03
+Read leveling:
+  m0, b00: |00000000000000000000000000000000| delays: -
+  m0, b01: |00000000000000011111111111111111| delays: 23+-08
+  m0, b02: |00000000000000000000000000000000| delays: -
+  m0, b03: |00000000000000000000000000000000| delays: -
+  m0, b04: |00000000000000000000000000000000| delays: -
+  m0, b05: |00000000000000000000000000000000| delays: -
+  m0, b06: |00000000000000000000000000000000| delays: -
+  m0, b07: |00000000000000000000000000000000| delays: -
+  best: m0, b01 delays: 23+-08
+  m1, b00: |00000000000000000000000000000000| delays: -
+  m1, b01: |00000000000000011111111111111111| delays: 23+-08
+  m1, b02: |00000000000000000000000000000000| delays: -
+  m1, b03: |00000000000000000000000000000000| delays: -
+  m1, b04: |00000000000000000000000000000000| delays: -
+  m1, b05: |00000000000000000000000000000000| delays: -
+  m1, b06: |00000000000000000000000000000000| delays: -
+  m1, b07: |00000000000000000000000000000000| delays: -
+  best: m1, b01 delays: 23+-08
+  m2, b00: |00000000000000000000000000000000| delays: -
+  m2, b01: |00000000000001111111111111111110| delays: 21+-08
+  m2, b02: |00000000000000000000000000000000| delays: -
+  m2, b03: |00000000000000000000000000000000| delays: -
+  m2, b04: |00000000000000000000000000000000| delays: -
+  m2, b05: |00000000000000000000000000000000| delays: -
+  m2, b06: |00000000000000000000000000000000| delays: -
+  m2, b07: |00000000000000000000000000000000| delays: -
+  best: m2, b01 delays: 21+-08
+  m3, b00: |00000000000000000000000000000000| delays: -
+  m3, b01: |00000000000001111111111111111110| delays: 21+-08
+  m3, b02: |00000000000000000000000000000000| delays: -
+  m3, b03: |00000000000000000000000000000000| delays: -
+  m3, b04: |00000000000000000000000000000000| delays: -
+  m3, b05: |00000000000000000000000000000000| delays: -
+  m3, b06: |00000000000000000000000000000000| delays: -
+  m3, b07: |00000000000000000000000000000000| delays: -
+  best: m3, b01 delays: 21+-08
+Switching SDRAM to hardware control.
+leveling done (876.0 s, 242915 CSR reads, 378233 writes)
+BIST     64 KiB @0: errors 0  (write 2101 MiB/s, read 2064 MiB/s)
+BIST   1024 KiB @0: errors 0  (write 2064 MiB/s, read 2086 MiB/s)
+BIST  16384 KiB @0: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST 262144 KiB @0: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST    0-  64 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST   64- 128 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  128- 192 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  192- 256 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  256- 320 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  320- 384 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  384- 448 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  448- 512 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  512- 576 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  576- 640 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  640- 704 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  704- 768 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  768- 832 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  832- 896 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  896- 960 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  960-1024 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+
+[killed]

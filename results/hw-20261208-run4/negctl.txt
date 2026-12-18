@@ -1,0 +1,6 @@
+ident: "K7 Base C LiteDRAM memtest"
+scratch: 12345678 a5a55a5a OK
+bist-only: reusing existing calibration
+NEGATIVE CONTROL (pattern mismatch, 1 MiB): checker errors 32768 -> checker works
+re-check with matching pattern: errors 0
+negctl rc=0

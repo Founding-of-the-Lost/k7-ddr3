@@ -1,0 +1,17 @@
+ident: "K7 Base C LiteDRAM memtest"
+scratch: 12345678 a5a55a5a OK
+sys_clk 80.0 MHz, tCK taps (half_sys8x*4): 40
+init sequence done (0.1 s)
+Write leveling:
+  tCK equivalent taps: 40
+  Cmd/Clk scan (0-20)
+  |11111111111111111111| best: 0
+  Setting Cmd/Clk delay to 0 taps.
+  Data scan:
+  m0: |0000000000111111111111| delay: 00
+  m1: |0000000000111111111111| delay: 00
+  m2: |0000000000000111111111| delay: 00
+  m3: |0000000000011111111111| delay: 00
+Write latency calibration:
+m0:0 m1:0 m2:0 m3:0 
+Write DQ-DQS training:

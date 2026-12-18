@@ -1,0 +1,10 @@
+*.bit
+*.bin
+*.mcs
+*.prm
+*.fasm
+*.frames
+*.exe
+host/gen/
+host/shim/
+build/

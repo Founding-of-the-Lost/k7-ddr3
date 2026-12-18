@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208192651
+Username: <host>\<user>
+RunAs User: <host>\<user>
+Configuration Name: 
+Machine: <host> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\<user>\MCPU-work\ddr3\run-ddr3-test.ps1 -Bit C:\Users\<user>\MCPU-work\v38\image\c11-v38-fast.bit -Exe ddrinit38.exe -MiB 1024 -Mode fast
+Process ID: 16656
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+bitstream: C:\Users\<user>\MCPU-work\v38\image\c11-v38-fast.bit  sha256 4E9070C55279CC4017084746258E6D4D3A6DD695E5F88DC30BD551CFD01D696C  port: COM18
+disabling PCI\VEN_10EE&DEV_7021&SUBSYS_000710EE&REV_00\4&3AC7E12E&0&00E4
+Microsoft PnP Utility
+
+Disabling device:          PCI\VEN_10EE&DEV_7021&SUBSYS_000710EE&REV_00\4&3ac7e12e&0&00E4
+Device disabled successfully.
+
+
+# if {![file exists $bit]} {error "bitstream not found: $bit"}
+# if {[llength $t] != 1} {error "Expected reviewed target"}
+# puts "MEMTEST_SRAM_LOAD DONE=[get_property REGISTER.CONFIG_STATUS.BIT14_DONE_PIN $dev] CRC_ERROR=[get_property
+REGISTER.CONFIG_STATUS.BIT00_CRC_ERROR $dev]"
+MEMTEST_SRAM_LOAD DONE=1 CRC_ERROR=0
+
+
+ident: "K7 Base C LiteDRAM v38 SCN2"
+scn2ctl: status 01 (bit0 PLL locked, bit1 ready) -> ready cleared
+scratch: 12345678 a5a55a5a OK
+sys_clk 80.0 MHz, tCK taps (half_sys8x*4): 40
+Switching SDRAM to software control.
+init sequence done (0.1 s)
+Switching SDRAM to hardware control.
+fast calibration loaded (0.7 s, 666 CSR writes)
+fast check BIST 16 MiB: errors 0
+BIST     64 KiB @0: errors 0  (write 2052 MiB/s, read 2064 MiB/s)
+BIST   1024 KiB @0: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  16384 KiB @0: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST 262144 KiB @0: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST    0-  64 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST   64- 128 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  128- 192 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  192- 256 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  256- 320 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  320- 384 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  384- 448 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  448- 512 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  512- 576 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  576- 640 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  640- 704 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  704- 768 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  768- 832 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  832- 896 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  896- 960 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST  960-1024 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST single pass 0-992 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+BIST single pass 32-1024 MiB: errors 0  (write 2063 MiB/s, read 2089 MiB/s)
+scn2ctl: ready=1 status 03
+RESULT: PASS  (total checker errors 0, 4.6 s)
+ddrinit exit code: 0
+
+# if {[llength $t] != 1} {error "Expected reviewed target"}
+# puts "DONE=[get_property REGISTER.CONFIG_STATUS.BIT14_DONE_PIN $dev]"
+DONE=1
+
+
+
+Next: restart the PC, then (as admin) re-enable the card:
+  pnputil /enable-device "PCI\VEN_10EE&DEV_7021&SUBSYS_000710EE&REV_00\4&3AC7E12E&0&00E4"
+**********************
+Windows PowerShell transcript end
+End time: 20261208192841
+**********************

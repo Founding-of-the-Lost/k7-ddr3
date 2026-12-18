@@ -1,0 +1,47 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208023044
+Username: <host>\<user>
+RunAs User: <host>\<user>
+Configuration Name: 
+Machine: <host> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\<user>\MCPU-work\ddr3\run-ddr3-test.ps1
+Process ID: 26516
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+bitstream: C:\Users\<user>\MCPU-work\ddr3\image\memtest-80.bit  sha256 FF473172B017229885638243367C5FD5BBECBA82C53FD475B4BE1FD5D83F1320
+disabling PCI\VEN_10EE&DEV_7021&SUBSYS_000710EE&REV_00\4&3AC7E12E&0&00E4
+Microsoft PnP Utility
+
+Disabling device:          PCI\VEN_10EE&DEV_7021&SUBSYS_000710EE&REV_00\4&3ac7e12e&0&00E4
+Device disabled successfully.
+
+
+# if {![file exists $bit]} {error "bitstream not found: $bit"}
+# if {[llength $t] != 1} {error "Expected reviewed target"}
+# puts "MEMTEST_SRAM_LOAD DONE=[get_property REGISTER.CONFIG_STATUS.BIT14_DONE_PIN $dev] CRC_ERROR=[get_property
+REGISTER.CONFIG_STATUS.BIT00_CRC_ERROR $dev]"
+MEMTEST_SRAM_LOAD DONE=1 CRC_ERROR=0
+
+
+PS>TerminatingError(ddrinit.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: FATAL: UARTBone read timeout (0 of 4 bytes)"
+>> TerminatingError(ddrinit.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: FATAL: UARTBone read timeout (0 of 4 bytes)"
+The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: FATAL: UARTBone read timeout (0 of 4 bytes)
+ddrinit.exe : FATAL: UARTBone read timeout (0 of 4 bytes)
+At C:\Users\<user>\MCPU-work\ddr3\run-ddr3-test.ps1:28 char:1
++ & "$PSScriptRoot\host\ddrinit.exe" COM12 $MiB 2>&1 | Tee-Object "$out ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FATAL: UARTBone... (0 of 4 bytes):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+**********************
+Windows PowerShell transcript end
+End time: 20261208023144
+**********************
